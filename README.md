@@ -1,15 +1,14 @@
 # network-info
 
-Cloudflare WARP + Asia CF 优选线路的 Clash / Mihomo 配置（模板版）。
+Cloudflare WARP 纯版的 Clash / Mihomo 配置（模板版），2026-12-28 22:18 更新。
 
-- `config.yaml`：44 个节点，40 条亚洲线路（日本 / 韩国 / 香港 / 新加坡各 10 条）放一个 `url-test` 自动选最快组，不按地区分组；WARP 单独放一个 `fallback` 顺序组，WARP-JP 在最前面、借道亚洲组中转，日本全挂自动退直连；国内流量直连，其余走线路。
-- 亚洲线路来源：GitHub 公开聚合 byJoey/cfnew-ipdb，2026-12-28 拉取，每条本地实测 4 次。
-- WARP 入口（端口 2408，MTU 1280）：162.159.192.63、162.159.193.219、162.159.195.245。
+- `config.yaml`：只剩 3 个节点，全部是 WARP 直连（WireGuard，端口 2408，MTU 1280），放一个 `fallback` 顺序组 `WARP优选`：WARP-1 → WARP-2 → WARP-3，国内流量直连，其余走 WARP。
+- WARP 入口：162.159.192.63（本机 HTTPS 路径延迟约 0.54 s）、162.159.193.219（约 0.65 s）、162.159.195.245（约 0.71 s）。
+- 2026-12-28 22:17 用户决定不要 VLESS：40 条亚洲 VLESS 线路和 WARP-JP 日本中转节点已全部去掉（WARP-JP 依赖已删除的 VLESS 组做中转）。edgetunnel（cmliu/edgetunnel 2.1）部署在 `proxy.fanchcho.workers.dev` 上报 Error 1101，未解决即停用。
 
 ## 使用前必须替换占位符（不要把填好后的文件推到公开仓库）
 
-- `__WARP_PRIVATE_KEY__`：wgcf 注册的 WARP 私钥，填 4 处。
-- `__VLESS_UUID__` / `__YOUR_WORKERS_DOMAIN__`：你自己的 Cloudflare Workers / Pages VLESS 的 UUID 与域名，填 40 处。
+- `__WARP_PRIVATE_KEY__`：wgcf 注册的 WARP 私钥，填 3 处。
 
 ## 注意
 
