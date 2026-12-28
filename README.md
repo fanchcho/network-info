@@ -1,17 +1,26 @@
 # network-info
 
-Cloudflare WARP 纯版的 Clash / Mihomo 配置（模板版），2026-12-28 22:18 更新。
+Cloudflare WARP 纯版的 Clash / Mihomo 配置（模板版），2026-12-28 22:49 更新，16 个节点。
 
-- `config.yaml`：只剩 3 个节点，全部是 WARP 直连（WireGuard，端口 2408，MTU 1280），放一个 `fallback` 顺序组 `WARP优选`：WARP-1 → WARP-2 → WARP-3，国内流量直连，其余走 WARP。
-- WARP 入口：162.159.192.63（本机 HTTPS 路径延迟约 0.54 s）、162.159.193.219（约 0.65 s）、162.159.195.245（约 0.71 s）。
-- 2026-12-28 22:17 用户决定不要 VLESS：40 条亚洲 VLESS 线路和 WARP-JP 日本中转节点已全部去掉（WARP-JP 依赖已删除的 VLESS 组做中转）。edgetunnel（cmliu/edgetunnel 2.1）部署在 `proxy.fanchcho.workers.dev` 上报 Error 1101，未解决即停用。
+- `config.yaml`：16 个 WARP 直连节点（WireGuard，端口 2408，MTU 1280），按本机实测延迟从快到慢排进一个 `fallback` 顺序组 `WARP优选`：WARP-1 → … → WARP-16，国内流量直连，其余走 WARP。
+- 节点（本机 HTTPS-443 路径延迟，4 次实测平均）：162.159.199.1（0.45 s）、162.159.199.2（0.53 s）、162.159.192.63（0.54 s）、162.159.198.3（0.54 s）、162.159.198.2（0.56 s）、162.159.193.219（0.65 s）、162.159.195.245（0.71 s）、162.159.193.207（0.73 s）、162.159.192.14（0.74 s）、162.159.195.70（0.76 s）、162.159.194.94（0.76 s）、162.159.192.33（0.79 s）、162.159.195.71（0.79 s）、162.159.195.109（0.80 s）、162.159.194.253（0.84 s）、162.159.192.226（0.86 s）。
+- 2026-12-28 22:17 用户决定不要 VLESS：40 条亚洲 VLESS 线路和 WARP-JP 日本中转节点已全部去掉。edgetunnel（cmliu/edgetunnel 2.1）部署在 `proxy.fanchcho.workers.dev` 上报 Error 1101，未解决即停用。
+
+## 节点来源仓库
+
+- [giromo/SUB](https://github.com/giromo/sub) — WARP Endpoint Scanner，每天自动测速更新前 10 名
+- [byJoey/warp-masque-actions](https://github.com/byJoey/warp-masque-actions) — 57 个 MASQUE 节点，入口段 162.159.198/199
+- [bepass-org/warp-plus](https://github.com/bepass-org/warp-plus) — WARP 扫描器，扫描段 162.159.192/195、188.114.96-98
+- [Auraflare/1.1.1.1](https://github.com/Auraflare/1.1.1.1/wiki/%E2%98%81-Cloudflare:-WARP) — WARP 可用 IP 全表
+- [kenzok8/openwrt-usque](https://github.com/kenzok8/openwrt-usque) — 预设入口 162.159.198.1/.2/.3、192.1、193.1、195.1、204.1
 
 ## 使用前必须替换占位符（不要把填好后的文件推到公开仓库）
 
-- `__WARP_PRIVATE_KEY__`：wgcf 注册的 WARP 私钥，填 3 处。
+- `__WARP_PRIVATE_KEY__`：wgcf 注册的 WARP 私钥，填 16 处。
 
 ## 注意
 
+- 198/199 段是其他仓库的 MASQUE 入口，本机只测了 HTTPS-443 路径延迟，WireGuard 2408 在该段上是否可用未验证（沙箱禁出站 UDP），家里实测若握手失败，fallback 会自动跳过。
 - 本仓库里的延迟是在美国 VM 上测的，不代表国内家里的延迟；`generate_204` 在该出口上全部返回 403（Cloudflare 验证页），入选按“拿到 HTTP 响应 + 耗时”算，家里请按 `curl --resolve cp.cloudflare.com:443:<IP> https://cp.cloudflare.com/generate_204` 复测，并用 `https://cp.cloudflare.com/cdn-cgi/trace` 看 `colo`（LAX 即被绕去洛杉矶）。
 - WARP 入口在本机无法做真实 WireGuard 握手（沙箱禁出站 UDP），家里请用客户端实测后调整。
 - 钉版本引用示例：`https://testingcf.jsdelivr.net/gh/fanchcho/network-info@<commit>/config.yaml`

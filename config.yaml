@@ -1,8 +1,10 @@
-# Cloudflare WARP 纯版 | 生成时间 2026-12-28 22:18 CST, 本机(美国VM)实测
+# Cloudflare WARP 纯版 (16 节点) | 生成时间 2026-12-28 22:49 CST, 本机(美国VM)实测
 # !! 使用前必须替换唯一占位符 (见 README / REPORT.md):
 #   __WARP_PRIVATE_KEY__  -> wgcf-profile.conf 里的 PrivateKey (本目录本地文件, 绝不上传公开仓库)
-#   本版已去掉全部 VLESS 节点 (2026-12-28 22:17 用户决定不要 VLESS, edgetunnel 1101 未解决即停用)。
-#   只剩 3 条 WARP 直连, WARP-JP 日本中转节点已一并去掉 (它依赖已删除的 VLESS 组做中转)。
+#   本版已去掉全部 VLESS 节点 (2026-12-28 22:17 用户决定不要 VLESS)。
+#   节点来源: 旧 192/193/195 段 4 次实测前 10 + 新扫 194 段 (254 个 IP, 187 个返回 403) 前 3 + 198/199 段 4 个。
+#   198/199 段是其他仓库 (byJoey/warp-masque-actions 等) 的 MASQUE 入口, 本机只测了 HTTPS-443 路径延迟,
+#   WireGuard 2408 在该段上是否可用未验证 (沙箱禁出站 UDP), 家里实测若握手失败 fallback 会自动跳过。
 #   本机测得落点为美国机房 (经 WARP 入口 EWR), 不代表国内家里的落点, 须在家里复测 (方法见 REPORT.md)。
 port: 7890
 socks-port: 7891
@@ -24,7 +26,7 @@ dns:
 proxies:
 - name: WARP-1
   type: wireguard
-  server: 162.159.192.63
+  server: 162.159.199.1
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -38,7 +40,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-2
   type: wireguard
-  server: 162.159.193.219
+  server: 162.159.199.2
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -52,7 +54,189 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-3
   type: wireguard
+  server: 162.159.192.63
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-4
+  type: wireguard
+  server: 162.159.198.3
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-5
+  type: wireguard
+  server: 162.159.198.2
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-6
+  type: wireguard
+  server: 162.159.193.219
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-7
+  type: wireguard
   server: 162.159.195.245
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-8
+  type: wireguard
+  server: 162.159.193.207
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-9
+  type: wireguard
+  server: 162.159.192.14
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-10
+  type: wireguard
+  server: 162.159.195.70
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-11
+  type: wireguard
+  server: 162.159.194.94
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-12
+  type: wireguard
+  server: 162.159.192.33
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-13
+  type: wireguard
+  server: 162.159.195.71
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-14
+  type: wireguard
+  server: 162.159.195.109
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-15
+  type: wireguard
+  server: 162.159.194.253
+  port: 2408
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  private-key: __WARP_PRIVATE_KEY__
+  mtu: 1280
+  udp: true
+  dns:
+  - 1.1.1.1
+  - 8.8.8.8
+  remote-dns-resolve: true
+- name: WARP-16
+  type: wireguard
+  server: 162.159.192.226
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -71,6 +255,19 @@ proxy-groups:
   - WARP-1
   - WARP-2
   - WARP-3
+  - WARP-4
+  - WARP-5
+  - WARP-6
+  - WARP-7
+  - WARP-8
+  - WARP-9
+  - WARP-10
+  - WARP-11
+  - WARP-12
+  - WARP-13
+  - WARP-14
+  - WARP-15
+  - WARP-16
   url: https://cp.cloudflare.com/generate_204
   interval: 300
 rules:
