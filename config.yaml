@@ -1,4 +1,4 @@
-# Cloudflare WARP 纯版 (16 节点) | 自动更新 2026-12-29 23:55 CST, 本机(美国VM)实测
+# Cloudflare WARP 纯版 (16 节点) | 自动更新 2026-12-30 23:59 CST, 本机(美国VM)实测
 # !! 使用前必须替换唯一占位符 (见 README / REPORT.md):
 #   __WARP_PRIVATE_KEY__  -> wgcf-profile.conf 里的 PrivateKey (本目录本地文件, 绝不上传公开仓库)
 #   本版已去掉全部 VLESS 节点 (2026-12-28 22:17 用户决定不要 VLESS)。
@@ -26,7 +26,7 @@ dns:
 proxies:
 - name: WARP-1
   type: wireguard
-  server: 162.159.199.100
+  server: 162.159.195.36
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -40,7 +40,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-2
   type: wireguard
-  server: 162.159.194.206
+  server: 162.159.199.89
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -54,7 +54,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-3
   type: wireguard
-  server: 162.159.192.9
+  server: 162.159.193.51
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -68,7 +68,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-4
   type: wireguard
-  server: 162.159.198.228
+  server: 162.159.195.132
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -82,7 +82,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-5
   type: wireguard
-  server: 162.159.192.164
+  server: 162.159.194.50
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -96,7 +96,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-6
   type: wireguard
-  server: 162.159.193.118
+  server: 162.159.192.245
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -110,7 +110,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-7
   type: wireguard
-  server: 162.159.199.77
+  server: 162.159.199.250
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -124,7 +124,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-8
   type: wireguard
-  server: 162.159.195.1
+  server: 162.159.194.245
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -138,7 +138,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-9
   type: wireguard
-  server: 162.159.193.87
+  server: 162.159.198.79
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -152,7 +152,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-10
   type: wireguard
-  server: 162.159.193.234
+  server: 162.159.193.139
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -166,7 +166,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-11
   type: wireguard
-  server: 162.159.193.1
+  server: 162.159.193.79
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -180,7 +180,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-12
   type: wireguard
-  server: 162.159.199.251
+  server: 162.159.199.211
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -194,7 +194,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-13
   type: wireguard
-  server: 162.159.198.238
+  server: 162.159.193.113
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -208,7 +208,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-14
   type: wireguard
-  server: 162.159.198.217
+  server: 162.159.192.122
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -222,7 +222,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-15
   type: wireguard
-  server: 162.159.199.200
+  server: 162.159.192.45
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
@@ -236,7 +236,7 @@ proxies:
   remote-dns-resolve: true
 - name: WARP-16
   type: wireguard
-  server: 162.159.199.247
+  server: 162.159.193.218
   port: 2408
   ip: 172.16.0.2
   ipv6: 2606:4700:110:885d:1d65:215d:2a91:8052
