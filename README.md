@@ -23,4 +23,5 @@ Cloudflare WARP 纯版的 Clash / Mihomo 配置（模板版），2026-12-29 自�
 - 198/199 段是其他仓库的 MASQUE 入口，本机只测了 HTTPS-443 路径延迟，WireGuard 2408 在该段上是否可用未验证（沙箱禁出站 UDP），家里实测若握手失败，fallback 会自动跳过。
 - 本仓库里的延迟是在美国 VM 上测的，不代表国内家里的延迟；`generate_204` 在该出口上全部返回 403（Cloudflare 验证页），入选按“拿到 HTTP 响应 + 耗时”算，家里请按 `curl --resolve cp.cloudflare.com:443:<IP> https://cp.cloudflare.com/generate_204` 复测，并用 `https://cp.cloudflare.com/cdn-cgi/trace` 看 `colo`（LAX 即被绕去洛杉矶）。
 - WARP 入口在本机无法做真实 WireGuard 握手（沙箱禁出站 UDP），家里请用客户端实测后调整。
-- 钉版本引用示例：`https://testingcf.jsdelivr.net/gh/fanchcho/network-info@<commit>/config.yaml`
+- 固定订阅地址（只变内容，不变地址）：`https://testingcf.jsdelivr.net/gh/fanchcho/network-info@main/config.yaml`
+- 如需钉住某一版（内容不变），再用 commit 链接：`https://testingcf.jsdelivr.net/gh/fanchcho/network-info@<commit>/config.yaml`
